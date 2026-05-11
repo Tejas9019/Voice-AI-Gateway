@@ -2,8 +2,6 @@
 
 A high-concurrency, multi-user voice AI gateway built on the **Pipecat Quickstart Architecture**.
 
-> **Deployment Troubleshooting** → See [DEPLOYMENT_FIXES.md](./DEPLOYMENT_FIXES.md) for a full record of every issue encountered during local deployment and the exact fixes applied.
-
 ## Features
 
 | Feature | Implementation |
@@ -31,7 +29,7 @@ cp .env.example .env
 # Edit .env — set GOOGLE_API_KEY, DEEPGRAM_API_KEY, CARTESIA_API_KEY, JWT_SECRET_KEY
 
 # 3. Start everything (from PowerShell/CMD — not WSL)
-docker compose up --build
+docker compose up -d --build
 ```
 
 Services started:
@@ -55,21 +53,21 @@ Client (Browser / App)
        │  ◄── JSON events (transcript, turn_complete, error)
        ▼
 ┌─────────────────────────────────────────────────────────┐
-│                    FastAPI Gateway                       │
+│                    FastAPI Gateway                      │
 │                                                         │
-│  ┌──────────┐   ┌──────────────┐   ┌────────────────┐  │
-│  │ JWT Auth │──►│ Rate Limiter │──►│ SessionManager │  │
-│  └──────────┘   │  (Redis)     │   └───────┬────────┘  │
+│  ┌──────────┐   ┌──────────────┐   ┌────────────────┐   │
+│  │ JWT Auth │──►│ Rate Limiter │──►│ SessionManager │   │
+│  └──────────┘   │  (Redis)     │   └───────┬────────┘   │
 │                 └──────────────┘           │            │
-│                                     ┌──────▼──────┐    │
-│                                     │ PipelineTask │    │
-│                                     │             │    │
-│                              ┌──────▼──────────────┐   │
-│                              │   Circuit Breakers   │   │
-│                              └──┬───────┬───────┬──┘   │
+│                                     ┌──────▼──────┐     │
+│                                     │ PipelineTask│     │
+│                                     │             │     │
+│                              ┌──────▼──────────────┐    │
+│                              │   Circuit Breakers  │    │
+│                              └──┬───────┬───────┬──┘    │
 │                                 │       │       │       │
 │                              Deepgram OpenAI Cartesia   │
-│                               (STT)   (LLM)   (TTS)    │
+│                               (STT)   (LLM)   (TTS)     │
 └─────────────────────────────────────────────────────────┘
        │
        ▼
@@ -365,7 +363,7 @@ voice-ai-gateway/
 
 ## Demo Video
 
-> **[Link to demo video]** – *Add Loom/YouTube link here*
+> **[Link to demo video]** – [https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing](https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing)
 
 The demo covers:
 1. JWT rejection (missing token → 4001, expired token → 4001)
