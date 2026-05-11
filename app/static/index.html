@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Gateway | Command Center</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Auth & Status -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🎙️</span>
+                <h1>VoiceAI <span>Gateway</span></h1>
+            </div>
+
+            <section class="auth-section">
+                <h3>Authentication</h3>
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" value="demo_user">
+                    <input type="password" id="password" placeholder="Password" value="password123">
+                </div>
+                <div class="button-group">
+                    <button id="btn-register" class="secondary">Register</button>
+                    <button id="btn-login" class="primary">Login</button>
+                </div>
+                <div id="auth-status" class="status-label">Not Authenticated</div>
+            </section>
+
+            <section class="metrics-section">
+                <h3>Session Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <label>E2E Latency</label>
+                        <div id="metric-latency">0ms</div>
+                    </div>
+                    <div class="metric-card">
+                        <label>Total Cost</label>
+                        <div id="metric-cost">$0.0000</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="sidebar-footer">
+                <div class="connection-status" id="ws-status">
+                    <span class="status-dot"></span> Offline
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content: Interaction -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <h2>Live Session</h2>
+                    <p id="session-id">No active session</p>
+                </div>
+                <div class="controls">
+                    <button id="btn-connect" class="primary" disabled>Start Session</button>
+                    <button id="btn-disconnect" class="danger" disabled>Stop</button>
+                </div>
+            </header>
+
+            <div class="conversation-view" id="chat-box">
+                <div class="system-msg">Ready to start. Please login and click "Start Session".</div>
+            </div>
+
+            <footer class="interaction-footer">
+                <div class="visualizer-container">
+                    <div class="waveform" id="waveform">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <p id="mic-status">Microphone Idle</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

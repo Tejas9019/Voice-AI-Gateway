@@ -1,0 +1,50 @@
+groups:
+  - name: voiceai_latency
+    rules:
+      - alert: HighE2ELatency
+        expr: histogram_quantile(0.95, rate(voiceai_e2e_latency_seconds_bucket[5m])) > 2.0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 E2E latency exceeds 2s target"
+          description: "P95 latency is {{ $value | humanizeDuration }} over last 5m"
+
+      - alert: CriticalE2ELatency
+        expr: histogram_quantile(0.99, rate(voiceai_e2e_latency_seconds_bucket[5m])) > 5.0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "P99 E2E latency exceeds 5s"
+
+  - name: voiceai_circuit_breaker
+    rules:
+      - alert: CircuitBreakerOpen
+        expr: voiceai_circuit_breaker_state == 2
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Circuit breaker OPEN for {{ $labels.provider }}"
+          description: "Provider {{ $labels.provider }} is unavailable"
+
+  - name: voiceai_rate_limits
+    rules:
+      - alert: HighRateLimitHits
+        expr: rate(voiceai_rate_limit_hits_total[5m]) > 5
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of rate-limit rejections ({{ $value }}/s)"
+
+  - name: voiceai_sessions
+    rules:
+      - alert: NoActiveSessions
+        expr: sum(voiceai_active_sessions_total) == 0
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "No active sessions for 10 minutes"

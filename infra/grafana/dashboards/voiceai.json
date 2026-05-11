@@ -1,0 +1,216 @@
+{
+  "__inputs": [],
+  "__requires": [
+    { "type": "grafana", "id": "grafana", "name": "Grafana", "version": "11.0.0" },
+    { "type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0" }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "title": "🔴 Latency",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "lineWidth": 2 },
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 1 },
+              { "color": "red", "value": 2 }
+            ]
+          }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 1 },
+      "id": 1,
+      "options": { "tooltip": { "mode": "multi" } },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(voiceai_e2e_latency_seconds_bucket[5m]))",
+          "legendFormat": "P50 E2E"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(voiceai_e2e_latency_seconds_bucket[5m]))",
+          "legendFormat": "P95 E2E"
+        },
+        {
+          "expr": "histogram_quantile(0.99, rate(voiceai_e2e_latency_seconds_bucket[5m]))",
+          "legendFormat": "P99 E2E"
+        }
+      ],
+      "title": "E2E Latency Percentiles",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "color": { "mode": "palette-classic" } }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 1 },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(voiceai_stt_latency_seconds_bucket[5m]))",
+          "legendFormat": "P95 STT"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(voiceai_llm_latency_seconds_bucket[5m]))",
+          "legendFormat": "P95 LLM"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(voiceai_tts_latency_seconds_bucket[5m]))",
+          "legendFormat": "P95 TTS"
+        }
+      ],
+      "title": "Stage Latency P95 (STT / LLM / TTS)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 9 },
+      "id": 101,
+      "title": "🟢 Sessions & Concurrency",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "color": { "fixedColor": "blue", "mode": "fixed" } } },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 10 },
+      "id": 3,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background" },
+      "targets": [
+        { "expr": "sum(voiceai_active_sessions_total)", "legendFormat": "Active Sessions" }
+      ],
+      "title": "Active Sessions",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 10 },
+      "id": 4,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [
+        { "expr": "increase(voiceai_sessions_created_total[1h])", "legendFormat": "Sessions/hr" }
+      ],
+      "title": "Sessions Created (1h)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 10 },
+      "id": 5,
+      "targets": [
+        { "expr": "rate(voiceai_rate_limit_hits_total[5m])", "legendFormat": "{{limit_type}}" }
+      ],
+      "title": "Rate Limit Hits/s",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "options": { "0": { "text": "CLOSED", "color": "green" }, "1": { "text": "HALF-OPEN", "color": "yellow" }, "2": { "text": "OPEN", "color": "red" } }, "type": "value" }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 1 }, { "color": "red", "value": 2 }] }
+        }
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 10 },
+      "id": 6,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [
+        { "expr": "voiceai_circuit_breaker_state", "legendFormat": "{{provider}}" }
+      ],
+      "title": "Circuit Breakers",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 14 },
+      "id": 102,
+      "title": "💰 Cost & Usage",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 15 },
+      "id": 7,
+      "targets": [
+        { "expr": "rate(voiceai_estimated_cost_usd_total{component='stt'}[5m]) * 3600", "legendFormat": "STT $/hr" },
+        { "expr": "rate(voiceai_estimated_cost_usd_total{component='llm'}[5m]) * 3600", "legendFormat": "LLM $/hr" },
+        { "expr": "rate(voiceai_estimated_cost_usd_total{component='tts'}[5m]) * 3600", "legendFormat": "TTS $/hr" }
+      ],
+      "title": "Estimated Cost Rate ($/hr)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 15 },
+      "id": 8,
+      "targets": [
+        { "expr": "rate(voiceai_stt_seconds_total[5m])", "legendFormat": "STT sec/s" },
+        { "expr": "rate(voiceai_llm_input_tokens_total[5m])", "legendFormat": "LLM in-tokens/s" },
+        { "expr": "rate(voiceai_llm_output_tokens_total[5m])", "legendFormat": "LLM out-tokens/s" },
+        { "expr": "rate(voiceai_tts_chars_total[5m])", "legendFormat": "TTS chars/s" }
+      ],
+      "title": "Usage Rates",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 23 },
+      "id": 103,
+      "title": "🔐 Auth",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 24 },
+      "id": 9,
+      "targets": [
+        { "expr": "rate(voiceai_auth_successes_total[5m])", "legendFormat": "Auth successes/s" },
+        { "expr": "rate(voiceai_auth_failures_total[5m])", "legendFormat": "{{reason}} failures/s" }
+      ],
+      "title": "Auth Events/s",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 24 },
+      "id": 10,
+      "targets": [
+        { "expr": "rate(voiceai_http_request_duration_seconds_count[5m])", "legendFormat": "{{method}} {{endpoint}} {{status_code}}" }
+      ],
+      "title": "HTTP Request Rate",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["voiceai", "realtime"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Voice AI Gateway",
+  "uid": "voiceai-main",
+  "version": 1
+}

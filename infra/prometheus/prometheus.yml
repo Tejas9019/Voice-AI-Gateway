@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    service: voice-ai-gateway
+    environment: production
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: voice_ai_gateway
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - api:8000
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
