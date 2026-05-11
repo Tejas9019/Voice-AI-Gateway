@@ -363,14 +363,14 @@ voice-ai-gateway/
 
 ## Demo Video
 
-> **[Link to demo video]** – [https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing](https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing)
+> **Link to Video** – [https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing](https://drive.google.com/file/d/1rAN_6LTGwFjk8QA_Jnru4p23Ej7DNQSo/view?usp=sharing)
 
 The demo covers:
-1. JWT rejection (missing token → 4001, expired token → 4001)
-2. Successful WebSocket connection and voice turn
-3. Two simultaneous clients (multi-user concurrency)
-4. Triggering the concurrency cap (3rd client → 4001)
-5. Live `/metrics` walkthrough with Grafana dashboard
+1. JWT rejection with a authentication mechanism.
+2. Successful WebSocket connection and voice turn.
+3. Two simultaneous clients (multi-user concurrency).
+4. Triggering the concurrency cap.
+5. Live `/metrics` walkthrough with Grafana dashboard.
 
 ---
 
